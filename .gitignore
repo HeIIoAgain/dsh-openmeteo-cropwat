@@ -1,0 +1,28 @@
+# Python 产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 取数输出（默认目录与历史默认目录）
+out/
+cropwat_weather/
+*.log
+
+# 本地凭据与状态（本工具不需要任何 key，仍按约定挡掉）
+.env
+.env.*
+*.pem
+state/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

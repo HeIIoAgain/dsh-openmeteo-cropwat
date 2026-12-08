@@ -1,0 +1,39 @@
+---
+name: Feature request
+description: 新增参数、输出格式或数据源
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你在做什么任务，现有参数为什么不够用
+      placeholder: |
+        要给省里 31 个站点跑 30 年，但一天配额只够跑 19 个，希望支持断点续跑。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望的行为
+      description: 命令行长什么样、输出变成什么样，越具体越好
+      render: bash
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 替代方案
+      description: 你目前怎么绕过（自己写脚本拼 CSV、换数据源、缩小年份等）
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: 范围检查
+      options:
+        - label: 这个需求不需要引入第三方依赖（本技能坚持只用标准库）
+        - label: 这个需求不改变现有 CSV 列名与单位（否则属于破坏性变更）

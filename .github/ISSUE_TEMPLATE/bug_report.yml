@@ -1,0 +1,54 @@
+---
+name: Bug report
+description: 取数报错、输出列不对、或与 CROPWAT 对不上
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先跑一条最小命令复现，再把**完整命令行**和**完整报错**贴上来：
+
+        ```bash
+        python scripts/fetch_weather.py --cities "Hohhot@40.8106,111.6522,1051" --years 1 --out out
+        ```
+
+        站点解析、配额、模型选择相关的问题，`--dry-run` 的输出也有用。
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 你执行的命令、期望的结果、实际的结果
+      placeholder: |
+        命令：python scripts/fetch_weather.py --cities "呼和浩特" --years 20 --out out
+        期望：生成 out/cropwat/呼和浩特.csv，12 行
+        实际：报错「geocoding found nothing for '呼和浩特'」
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: 完整报错 / 异常输出
+      description: 请连同堆栈一起贴上；如果只是某些站点失败，`manifest.json` 的 failures 也要看
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: 操作系统 / Python 版本 / 模型参数（--model）/ 时段（--start/--end 或 --years）
+      placeholder: Windows 11 / Python 3.12.4 / best_match / 2006-01-01 ~ 2025-12-31
+    validations:
+      required: true
+
+  - type: textarea
+    id: data
+    attributes:
+      label: 相关数据（可选）
+      description: 出错站点在 `cropwat/` 或 `monthly/` 里的那几行，以及你用来核对的参照值
+      render: text
+    validations:
+      required: false
